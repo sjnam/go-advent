@@ -50,7 +50,7 @@
 고정하면 이 프로그램은 C~원본과 한 글자도 다르지 않은 모험을 재연한다.
 그 성질이 이 번역의 정확성을 지키는 파수꾼이다.
 
-@ 사용법부터 적어 둔다. \.{gtangle advent.w}가 주 출력 \.{advent.go}와
+@ 사용법부터 적어 둔다. \.{gtangle advent.gw}가 주 출력 \.{advent.go}와
 시험 파일 \.{advent\_test.go}를 떨구고, \.{go build}가 실행 파일을
 만든다. 그냥 \.{advent}라고 치면 매번 다른 모험이 시작되고(현재 시각이
 난수 씨앗이 된다), \.{advent --seed=42}처럼 씨앗을 고정하면 게임 전체가
@@ -127,22 +127,22 @@ import (
 	"testing"
 )
 
-@i vocab.w
-@i cave.w
-@i objects.w
-@i game.w
-@i parse.w
-@i motion.w
-@i actions.w
-@i liquid.w
-@i verbs.w
-@i rand.w
-@i dwarf.w
-@i closing.w
-@i death.w
-@i score.w
-@i save.w
-@i launch.w
+@i vocab.gw
+@i cave.gw
+@i objects.gw
+@i game.gw
+@i parse.gw
+@i motion.gw
+@i actions.gw
+@i liquid.gw
+@i verbs.gw
+@i rand.gw
+@i dwarf.gw
+@i closing.gw
+@i death.gw
+@i score.gw
+@i save.gw
+@i launch.gw
 
 @* 찾아보기.
 초록 연기가 뭉게뭉게 피어오르더니, 걷히고 나자 알파벳과 가나다 순으로

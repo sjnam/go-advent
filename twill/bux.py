@@ -47,7 +47,7 @@ def lines_by_section(path, out=None, n=None):
 
 def limbo(stem):
     """웹의 림보(첫 절 앞): 매크로와 @s를 typeset에 물려주려고."""
-    w = open(os.path.join(ROOT, stem + '.w'), encoding='utf-8').read()
+    w = open(os.path.join(ROOT, stem + '.gw'), encoding='utf-8').read()
     m = re.search(r'(?m)^@[ *\t\n]', w)
     return w[:m.start()] if m else w
 
@@ -90,16 +90,16 @@ def typeset(stem, exprs):
     if not exprs:
         return []
     types = set()
-    for f in glob.glob(os.path.join(ROOT, '*.w')):
+    for f in glob.glob(os.path.join(ROOT, '*.gw')):
         types |= set(re.findall(r'(?m)^\s*type\s+([A-Za-z_]\w*)',
                                 open(f, encoding='utf-8').read()))
     tmp = tempfile.mkdtemp()
-    with open(os.path.join(tmp, 'x.w'), 'w', encoding='utf-8') as f:
+    with open(os.path.join(tmp, 'x.gw'), 'w', encoding='utf-8') as f:
         f.write(limbo(stem))
         f.writelines('@s %s int\n' % t for t in sorted(types))
         f.write('@* x.\n')
         f.writelines('|%s|\\par\n' % e for e in exprs)
-    subprocess.run(['gweave', 'x.w'], cwd=tmp, check=True, capture_output=True)
+    subprocess.run(['gweave', 'x.gw'], cwd=tmp, check=True, capture_output=True)
     tex = open(os.path.join(tmp, 'x.tex'), encoding='utf-8').read()
     out, i = [], 0
     while (i := tex.find('\\PB{', i)) >= 0:
@@ -151,7 +151,7 @@ def main():
     if len(sys.argv) != 2:
         die('쓰는 법: bux.py 웹이름')
     stem = sys.argv[1]
-    secs = lines_by_section(os.path.join(ROOT, stem + '.w'))
+    secs = lines_by_section(os.path.join(ROOT, stem + '.gw'))
     data, rows = data_decls(), hints()
     exprs = [t for _, _, t in data] + [m[1:] for _, _, m in rows if m[0] in '=:']
     pbs = iter(typeset(stem, exprs))

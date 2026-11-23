@@ -11,7 +11,7 @@ advent.cweb
 # 게임 저장 파일
 advent.save
 
-# gtangle/gweave 생성물 — 소스는 .w 파일들이다 (make tangle / make doc으로 재생성)
+# gtangle/gweave 생성물 — 소스는 .gw 파일들이다 (make tangle / make doc으로 재생성)
 advent.go
 advent_test.go
 advent.pdf
