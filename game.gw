@@ -214,7 +214,7 @@ func (g *Game) giveHint() {
 			continue
 		}
 		apply := false
-		@<힌트 j가 지금 어울리는지 apply에 담는다@>@;
+		@<힌트 j가 지금 어울리는지 apply에 담는다@>
 		if apply {
 			g.offer(j)
 		}
@@ -284,7 +284,7 @@ func (g *Game) Run() {
 @<게임의 진행@>=
 func (g *Game) simulate() {
 	for {
-		@<폐쇄나 난쟁이가 이동을 막으면 제자리로 돌린다@>@;
+		@<폐쇄나 난쟁이가 이동을 막으면 제자리로 돌린다@>
 		g.loc = g.newloc // 실제로 이동
 		g.moveDwarves()  // 난쟁이/해적 이동
 		if g.dying {
@@ -292,9 +292,9 @@ func (g *Game) simulate() {
 		}
 
 	commence:
-		@<도착지를 보고하고 작은 순환을 돈다@>@;
+		@<도착지를 보고하고 작은 순환을 돈다@>
 	tryMove:
-		@<다음 위치를 계산한다@>@;
+		@<다음 위치를 계산한다@>
 	death:
 		if !g.handleDeath() { // 부활 실패면 게임 종료
 			return
@@ -368,7 +368,7 @@ func (g *Game) minorCycle() minorResult {
 	keep := false
 	for {
 		var res paResult
-		@<명령을 받아 수행하고 결과를 res에 담는다@>@;
+		@<명령을 받아 수행하고 결과를 res에 담는다@>
 		if g.quitting {
 			return mcEnd
 		}
@@ -480,7 +480,7 @@ func (g *Game) describeObjects() {
 				g.prop[tt] = 0
 			}
 			g.tally--
-			@<남은 보물이 너무 꼭꼭 숨었으면 램프를 재촉한다@>@;
+			@<남은 보물이 너무 꼭꼭 숨었으면 램프를 재촉한다@>
 		}
 		if tt == TREADS && g.toting(GOLD) {
 			continue

@@ -56,8 +56,8 @@ restart:
 	g.oldobj = g.obj
 	g.obj = NOTHING
 cycle:
-	@<턴을 시작하는 집안일을 하고, 한 줄을 듣는다@>@;
-	@<특수한 입력과 시계를 처리한다@>@;
+	@<턴을 시작하는 집안일을 하고, 한 줄을 듣는다@>
+	@<특수한 입력과 시계를 처리한다@>
 parse:
 	{
 		e, found := g.lookup(g.word1)
@@ -65,7 +65,7 @@ parse:
 			fmt.Fprintf(g.out, "\"%s\" 같은 단어는 모르겠어.\n", g.word1)
 			goto cycle
 		}
-		@<word1을 종류에 따라 해석한다@>@;
+		@<word1을 종류에 따라 해석한다@>
 	}
 shift:
 	g.word1 = g.word2
@@ -81,9 +81,9 @@ shift:
 			g.mot = motion(e.meaning)
 			return inputMotion
 		case objectType:
-			@<객체 단어를 처리한다@>@;
+			@<객체 단어를 처리한다@>
 		case actionType:
-			@<동작 단어를 처리한다@>@;
+			@<동작 단어를 처리한다@>
 		case messageType:
 			g.speakIdx = e.meaning
 			return inputSpeak
@@ -222,7 +222,7 @@ func (g *Game) makeObjMeaningful() objResult {
 	}
 	objectInBottle := (g.obj == WATER && g.prop[BOTTLE] == 0) ||
 		(g.obj == OIL && g.prop[BOTTLE] == 2)
-	@<특수한 객체들의 사정을 가린다@>@;
+	@<특수한 객체들의 사정을 가린다@>
 	return objCantSee
 }
 

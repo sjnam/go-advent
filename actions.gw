@@ -91,11 +91,11 @@ func (g *Game) doIntransitive() actResult {
 		return g.repDefault()
 	case ON, OFF, POUR, FILL, DRINK, BLAST, KILL:
 		return aTrans()
-	@<집을 것과 먹을 것을 짐작한다@>@;
+	@<집을 것과 먹을 것을 짐작한다@>
 	case OPEN, CLOSE:
-		@<열거나 닫을 것을 짐작한다@>@;
+		@<열거나 닫을 것을 짐작한다@>
 	case READ:
-		@<읽을 것을 짐작한다@>@;
+		@<읽을 것을 짐작한다@>
 	case INVENTORY:
 		return g.doInventory()
 	case BRIEF:
@@ -103,9 +103,9 @@ func (g *Game) doIntransitive() actResult {
 		g.lookCount = 3
 		return g.rep("알았어, 이제부터 어떤 장소든 처음 왔을 때만 전부 설명할게.\n" +
 			"전체 설명을 보려면 \"봐\"라고 해.")
-	@<점수·종료·저장 명령을 처리한다@>@;
+	@<점수·종료·저장 명령을 처리한다@>
 	case FEEFIE:
-		@<주문의 진행을 살핀다@>@;
+		@<주문의 진행을 살핀다@>
 	default:
 		return g.getObjR()
 	}
@@ -220,7 +220,7 @@ return g.getObjR()
 @<동작@>=
 func (g *Game) doTransitive() actResult {
 	switch g.verb {
-	@<물건과 주민 동사의 갈래@>@;
+	@<물건과 주민 동사의 갈래@>
 	case OPEN, CLOSE:
 		return g.doOpenClose()
 	case READ:
@@ -231,7 +231,7 @@ func (g *Game) doTransitive() actResult {
 		return g.doWave()
 	case BLAST:
 		return g.doBlast()
-	@<문지르기와 깨우기@>@;
+	@<문지르기와 깨우기@>
 	case ON:
 		return g.doLampOn()
 	case OFF:

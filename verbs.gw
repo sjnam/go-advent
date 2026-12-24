@@ -14,7 +14,7 @@ func (g *Game) doKill() actResult {
 			return r
 		}
 	}
-	@<주민별로 공격의 결말을 가린다@>@;
+	@<주민별로 공격의 결말을 가린다@>
 }
 
 @ 공격의 결말들. 대체로 소용없다는 대답이지만, 새와 용만은 정말로 일이 벌어진다.
@@ -24,10 +24,10 @@ func (g *Game) doKill() actResult {
 	case NOTHING:
 		return g.rep("여기엔 공격할 게 없어.")
 	case BIRD:
-		@<새를 처형한다@>@;
+		@<새를 처형한다@>
 	case DRAGON:
 		if g.prop[DRAGON] == 0 {
-			@<용과 재미있는 일을 벌인다@>@;
+			@<용과 재미있는 일을 벌인다@>
 		}
 		return g.rep("맙소사, 그 불쌍한 녀석은 이미 죽었어!")
 	case CLAM, OYSTER:
@@ -178,7 +178,7 @@ func (g *Game) doFeed() actResult {
 			return g.rep("뱀이 네 새를 삼켜 버렸어.")
 		}
 	case BEAR:
-		@<곰에게 먹인다@>@;
+		@<곰에게 먹인다@>
 	case DWARF:
 		if !g.here(FOOD) {
 			return g.repDefault()
@@ -217,12 +217,12 @@ func (g *Game) doFeed() actResult {
 func (g *Game) doOpenClose() actResult {
 	switch g.obj {
 	case OYSTER, CLAM:
-		@<조개를 열어 본다@>@;
+		@<조개를 열어 본다@>
 	case GRATE, CHAIN:
 		if !g.here(KEYS) {
 			return g.rep("열쇠가 없잖아!")
 		}
-		@<창살이나 사슬을 열고 닫는다@>@;
+		@<창살이나 사슬을 열고 닫는다@>
 	case KEYS:
 		return g.rep("열쇠를 잠그거나 열 순 없어.")
 	case CAGE:
@@ -243,7 +243,7 @@ func (g *Game) doOpenClose() actResult {
 
 @<창살이나 사슬을 열고 닫는다@>=
 if g.obj == CHAIN {
-	@<사슬을 열고 닫는다@>@;
+	@<사슬을 열고 닫는다@>
 }
 if g.closing() {
 	g.panicClosing()
@@ -271,7 +271,7 @@ default: // 3
 
 @<사슬을 열고 닫는다@>=
 if g.verb == OPEN {
-	@<사슬을 풀어 본다@>@;
+	@<사슬을 풀어 본다@>
 }
 if g.loc != barr {
 	return g.rep("여기엔 사슬을 채울 만한 게 없어.")
@@ -352,7 +352,7 @@ Witt's End에 배달되는 정기 간행물이다), 서판과 쪽지는 짧은 �
 @<동작@>=
 func (g *Game) doRead() actResult {
 	if g.dark() {
-		@<안 보인다고 답한다@>@;
+		@<안 보인다고 답한다@>
 	}
 	switch g.obj {
 	case MAG:

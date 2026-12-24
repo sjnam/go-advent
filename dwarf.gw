@@ -63,10 +63,10 @@ func (g *Game) moveDwarves() {
 		}
 	case g.dflag == 1:
 		if g.loc >= minLowerLoc && g.pct(5) {
-			@<dflag를 2로 올리며 첫 조우를 연출한다@>@;
+			@<dflag를 2로 올리며 첫 조우를 연출한다@>
 		}
 	default:
-		@<난쟁이들과 해적을 실제로 움직인다@>@;
+		@<난쟁이들과 해적을 실제로 움직인다@>
 	}
 }
 
@@ -117,7 +117,7 @@ for j := 0; j <= nd; j++ {
 	}
 }
 if g.dtotal != 0 {
-	@<위협하는 난쟁이들이 칼을 던진다@>@;
+	@<위협하는 난쟁이들이 칼을 던진다@>
 }
 
 @ 난쟁이 |j|가 갈 만한 곳의 목록. 이동표를 그대로 쓰되 깊은 동굴만
@@ -272,10 +272,10 @@ func (g *Game) pirateTrack() {
 	}
 	switch {
 	case k < 0:
-		@<해적이 노획물을 챙긴다@>@;
+		@<해적이 노획물을 챙긴다@>
 	case g.tally == g.lostTreasures+1 && k == 0 && g.pirateNotSpotted() &&
 		g.prop[LAMP] != 0 && g.here(LAMP):
-		@<해적이 모습을 드러낸다@>@;
+		@<해적이 모습을 드러낸다@>
 	case g.odloc[0] != g.dloc[0] && g.pct(20):
 		fmt.Fprintf(g.out, "네 뒤 어둠 속에서 희미하게 바스락거리는 소리가 들려.\n")
 	}

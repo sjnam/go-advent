@@ -63,10 +63,10 @@ func (g *Game) doPour() actResult {
 	g.prop[BOTTLE] = 1
 	g.place[g.obj] = limbo
 	if g.loc == g.place[PLANT] {
-		@<식물에 물을 준다@>@;
+		@<식물에 물을 준다@>
 	}
 	if g.loc == g.place[DOOR] {
-		@<문의 경첩에 붓는다@>@;
+		@<문의 경첩에 붓는다@>
 	}
 	return g.rep("병이 비고 바닥이 젖었어.")
 }
@@ -109,7 +109,7 @@ return aDone()
 @<동작@>=
 func (g *Game) doFill() actResult {
 	if g.obj == VASE {
-		@<꽃병을 채워 본다@>@;
+		@<꽃병을 채워 본다@>
 	}
 	if !g.here(BOTTLE) {
 		if g.obj == NOTHING {
@@ -165,7 +165,7 @@ func (g *Game) doTake() actResult {
 	if g.toting(g.obj) {
 		return g.repDefault() // 이미 들고 있음
 	}
-	@<붙박이를 집으려는 시도@>@;
+	@<붙박이를 집으려는 시도@>
 	if g.obj == WATER || g.obj == OIL {
 		if r, done := g.takeLiquid(); done {
 			return r
@@ -179,7 +179,7 @@ func (g *Game) doTake() actResult {
 			return r
 		}
 	}
-	@<새장 세트와 병을 챙긴다@>@;
+	@<새장 세트와 병을 챙긴다@>
 	return g.defTo(RELAX) // 알았어, 집었어
 }
 
@@ -265,7 +265,7 @@ func (g *Game) doDrop() actResult {
 	}
 	k := false // ``알았어'' 메시지를 누를지
 	if g.obj == COINS && g.here(PONY) {
-		@<동전을 자판기에 넣는다@>@;
+		@<동전을 자판기에 넣는다@>
 	}
 	if g.obj == BIRD {
 		if r, done := g.dropBird(&k); done {
@@ -273,12 +273,12 @@ func (g *Game) doDrop() actResult {
 		}
 	}
 	if g.obj == VASE && g.loc != soft {
-		@<꽃병을 바닥에 놓는다@>@;
+		@<꽃병을 바닥에 놓는다@>
 	}
 	if g.obj == BEAR && g.isAtLoc(TROLL) {
-		@<곰으로 트롤을 쫓는다@>@;
+		@<곰으로 트롤을 쫓는다@>
 	}
-	@<병을 놓으면 액체도 함께 간다@>@;
+	@<병을 놓으면 액체도 함께 간다@>
 	if g.obj == BIRD {
 		g.prop[BIRD] = 0
 	} else if g.obj == CAGE && g.prop[BIRD] != 0 {
@@ -392,7 +392,7 @@ func (g *Game) doToss() actResult {
 		return g.repDefault()
 	}
 	if isTreasure(g.obj) && g.isAtLoc(TROLL) {
-		@<트롤에게 보물을 바친다@>@;
+		@<트롤에게 보물을 바친다@>
 	}
 	if g.obj == FOOD && g.here(BEAR) {
 		g.obj = BEAR
@@ -410,7 +410,7 @@ func (g *Game) doToss() actResult {
 		fmt.Fprintf(g.out, "트롤이 도끼를 날렵하게 받아 꼼꼼히 살펴보더니, 다시 던지며\n"+
 			"이렇게 말해. \"솜씨는 좋군, 한데 값어치가 영 모자라.\"\n")
 	} else if g.here(BEAR) && g.prop[BEAR] == 0 {
-		@<도끼를 곰에게 던진다@>@;
+		@<도끼를 곰에게 던진다@>
 	} else {
 		g.obj = NOTHING
 		return aChange(KILL)

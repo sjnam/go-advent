@@ -34,7 +34,7 @@ type saveState struct {
 	Tally         int
 	LostTreasures int
 
-	@<난쟁이부터 힌트까지의 필드@>@;
+	@<난쟁이부터 힌트까지의 필드@>
 }
 
 @ 이어서 난쟁이부터 힌트까지, 나머지 장부들.

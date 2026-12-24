@@ -25,17 +25,17 @@ func (g *Game) checkClocks() bool {
 		g.clock1--
 	}
 	if g.clock1 == 0 {
-		@<폐쇄가 임박했다고 경고한다@>@;
+		@<폐쇄가 임박했다고 경고한다@>
 		return false
 	}
 	if g.clock1 < 0 {
 		g.clock2--
 	}
 	if g.clock2 == 0 {
-		@<동굴을 닫는다@>@;
+		@<동굴을 닫는다@>
 		return true
 	}
-	@<램프를 점검한다@>@;
+	@<램프를 점검한다@>
 	return false
 }
 
