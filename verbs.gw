@@ -14,19 +14,19 @@ func (g *Game) doKill() actResult {
 			return r
 		}
 	}
-	@<주민별로 공격의 결말을 가린다@>
+	@<주민별로 공격의 결말을 가리라@>
 }
 
 @ 공격의 결말들. 대체로 소용없다는 대답이지만, 새와 용만은 정말로 일이 벌어진다.
 
-@<주민별로 공격의 결말을 가린다@>=
+@<주민별로 공격의 결말을 가리라@>=
 	switch g.obj {
 	case NOTHING:
 		return g.rep("여기엔 공격할 게 없어.")
 	case BIRD:
-		@<새를 처형한다@>
+		@<새를 처형하라@>
 	case DRAGON:
-		if g.prop[DRAGON] == 0 @<용과 재미있는 일을 벌인다@>
+		if g.prop[DRAGON] == 0 @<용과 재미있는 일을 벌이라@>
 		return g.rep("맙소사, 그 불쌍한 녀석은 이미 죽었어!")
 	case CLAM, OYSTER:
 		return g.rep("껍데기가 아주 단단해서 공격이 안 통해.")
@@ -35,7 +35,7 @@ func (g *Game) doKill() actResult {
 
 @ 난쟁이·트롤·곰에게는 맨손이 통하지 않는다---한 상대만 빼고, 그 이야기는 이미 했다.
 
-@<주민별로 공격의 결말을 가린다@>=
+@<주민별로 공격의 결말을 가리라@>=
 	case DWARF:
 		if g.closed {
 			return g.dwarvesUpset()
@@ -105,7 +105,7 @@ func (g *Game) uniqueAttack() (actResult, bool) {
 있다면 방금 보물 하나를 영영 잃은 것이다---뱀을 쫓을 수단이 새뿐이고,
 그 너머의 보물이 잠기니까. 게임은 그런 말은 해 주지 않는다.
 
-@<새를 처형한다@>=
+@<새를 처형하라@>=
 if g.closed {
 	return g.rep("아, 그 불쌍한 새는 좀 내버려 둬.")
 }
@@ -123,7 +123,7 @@ return g.rep("작은 새가 죽었어. 사체가 사라져.")
 분신들이 하나로 합쳐지고, 깔고 있던 페르시아 양탄자가 비로소 보물이
 된다.
 
-@<용과 재미있는 일을 벌인다@>=
+@<용과 재미있는 일을 벌이라@>=
 {
 	fmt.Fprintf(g.out, "뭘로? 맨손으로?\n")
 	g.verb = ABSTAIN
@@ -178,7 +178,7 @@ func (g *Game) doFeed() actResult {
 			return g.rep("뱀이 네 새를 삼켜 버렸어.")
 		}
 	case BEAR:
-		@<곰에게 먹인다@>
+		@<곰에게 먹이라@>
 	case DWARF:
 		if !g.here(FOOD) {
 			return g.repDefault()
@@ -193,7 +193,7 @@ func (g *Game) doFeed() actResult {
 
 @ 곰은 음식을 주면 온순해지고, 곰이 지키던 도끼도 돌아온다. 음식이 없다면 곰의 상태에 따라 대꾸가 갈린다.
 
-@<곰에게 먹인다@>=
+@<곰에게 먹이라@>=
 		if !g.here(FOOD) {
 			if g.prop[BEAR] == 0 {
 				break
@@ -217,12 +217,12 @@ func (g *Game) doFeed() actResult {
 func (g *Game) doOpenClose() actResult {
 	switch g.obj {
 	case OYSTER, CLAM:
-		@<조개를 열어 본다@>
+		@<조개를 열어 보라@>
 	case GRATE, CHAIN:
 		if !g.here(KEYS) {
 			return g.rep("열쇠가 없잖아!")
 		}
-		@<창살이나 사슬을 열고 닫는다@>
+		@<창살이나 사슬을 열고 닫으라@>
 	case KEYS:
 		return g.rep("열쇠를 잠그거나 열 순 없어.")
 	case CAGE:
@@ -241,8 +241,8 @@ func (g *Game) doOpenClose() actResult {
 네 가지 경우를 가린다: 이전 상태 |k|와 새 상태의 조합 |k+2*prop|이
 0이면 이미 잠김, 1이면 방금 잠김, 2면 방금 열림, 3이면 이미 열림.
 
-@<창살이나 사슬을 열고 닫는다@>=
-if g.obj == CHAIN @<사슬을 열고 닫는다@>
+@<창살이나 사슬을 열고 닫으라@>=
+if g.obj == CHAIN @<사슬을 열고 닫으라@>
 if g.closing() {
 	g.panicClosing()
 	return aDone()
@@ -267,9 +267,9 @@ default: // 3
 @ 사슬 잠그기는 텅 빈 방에서만 된다---사슬 고리가 거기 박혀 있으니까.
 잠그면 사슬은 도로 붙박이가 된다.
 
-@<사슬을 열고 닫는다@>=
+@<사슬을 열고 닫으라@>=
 {
-	if g.verb == OPEN @<사슬을 풀어 본다@>
+	if g.verb == OPEN @<사슬을 풀어 보라@>
 	if g.loc != barr {
 		return g.rep("여기엔 사슬을 채울 만한 게 없어.")
 	}
@@ -289,7 +289,7 @@ default: // 3
 사슬이 풀리며 보물이 되고, 곰도 (죽지 않았다면) 자유의 몸이 되어
 데리고 다닐 수 있다.
 
-@<사슬을 풀어 본다@>=
+@<사슬을 풀어 보라@>=
 {
 	if g.prop[CHAIN] == 0 {
 		return g.rep("이미 열려 있었어.")
@@ -315,7 +315,7 @@ default: // 3
 것이 게임의 조개학이다). 이미 굴이면 열어도 헛수고다. 참고로 게임의
 자칭 조개 감정 실력은 본문에서 스스로 실토한다.
 
-@<조개를 열어 본다@>=
+@<조개를 열어 보라@>=
 name := "굴"
 if g.obj == CLAM {
 	name = "대합"
@@ -351,7 +351,7 @@ Witt's End에 배달되는 정기 간행물이다), 서판과 쪽지는 짧은 �
 
 @<동작@>=
 func (g *Game) doRead() actResult {
-	if g.dark() @<안 보인다고 답한다@>
+	if g.dark() @<안 보인다고 답하라@>
 	switch g.obj {
 	case MAG:
 		return g.rep("안타깝지만 잡지는 난쟁이 말로 쓰여 있어.")
@@ -374,7 +374,7 @@ func (g *Game) doRead() actResult {
 	}
 }
 
-@ @<안 보인다고 답한다@>=
+@ @<안 보인다고 답하라@>=
 {
 	if (g.verb == FIND || g.verb == INVENTORY) && g.word2 == "" {
 		return aChange(g.verb)

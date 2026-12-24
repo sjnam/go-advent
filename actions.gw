@@ -91,11 +91,11 @@ func (g *Game) doIntransitive() actResult {
 		return g.repDefault()
 	case ON, OFF, POUR, FILL, DRINK, BLAST, KILL:
 		return aTrans()
-	@<집을 것과 먹을 것을 짐작한다@>
+	@<집을 것과 먹을 것을 짐작하라@>
 	case OPEN, CLOSE:
-		@<열거나 닫을 것을 짐작한다@>
+		@<열거나 닫을 것을 짐작하라@>
 	case READ:
-		@<읽을 것을 짐작한다@>
+		@<읽을 것을 짐작하라@>
 	case INVENTORY:
 		return g.doInventory()
 	case BRIEF:
@@ -103,9 +103,9 @@ func (g *Game) doIntransitive() actResult {
 		g.lookCount = 3
 		return g.rep("알았어, 이제부터 어떤 장소든 처음 왔을 때만 전부 설명할게.\n" +
 			"전체 설명을 보려면 \"봐\"라고 해.")
-	@<점수·종료·저장 명령을 처리한다@>
+	@<점수·종료·저장 명령을 처리하라@>
 	case FEEFIE:
-		@<주문의 진행을 살핀다@>
+		@<주문의 진행을 살피라@>
 	default:
 		return g.getObjR()
 	}
@@ -113,7 +113,7 @@ func (g *Game) doIntransitive() actResult {
 
 @ 게임 살림 명령들. 점수를 물으면 알려 주되 그만둘 기회도 주고, 저장과 복원은 저장 장의 몫이다.
 
-@<점수·종료·저장 명령을 처리한다@>=
+@<점수·종료·저장 명령을 처리하라@>=
 	case SCORE:
 		fmt.Fprintf(g.out, "지금 그만두면 너는 %d점을 얻어.\n"+
 			"만점은 %d점이야.\n", g.score()-4, maxScore)
@@ -144,7 +144,7 @@ func (g *Game) doIntransitive() actResult {
 
 @ 방에 물건이 꼭 하나면 \.{가져가}의 대상은 그것이고, 음식이 보이면 \.{먹어}의 대상도 뻔하다.
 
-@<집을 것과 먹을 것을 짐작한다@>=
+@<집을 것과 먹을 것을 짐작하라@>=
 	case TAKE:
 		if g.first[g.loc] == NOTHING || g.link[g.first[g.loc]] != NOTHING || g.dwarf() {
 			return g.getObjR()
@@ -161,7 +161,7 @@ func (g *Game) doIntransitive() actResult {
 @ 열고 닫기의 짐작. 격자문, 문, 대합, 굴 순으로 살피되, 사슬까지
 보이면 후보가 둘이니 되묻는다.
 
-@<열거나 닫을 것을 짐작한다@>=
+@<열거나 닫을 것을 짐작하라@>=
 if g.place[GRATE] == g.loc || g.place[GRATE_] == g.loc {
 	g.obj = GRATE
 } else if g.place[DOOR] == g.loc {
@@ -185,7 +185,7 @@ return g.rep("여기엔 자물쇠 달린 게 없어!")
 @ 읽을 것의 짐작. 어두우면 짐작할 도리가 없다. 잡지·서판·쪽지가
 후보이고, 폐쇄 후에 굴(oyster)을 들고 있다면 그 껍데기의 단서다.
 
-@<읽을 것을 짐작한다@>=
+@<읽을 것을 짐작하라@>=
 if g.dark() {
 	return g.getObjR()
 }
@@ -315,7 +315,7 @@ func (g *Game) doInventory() actResult {
 @<게임의 상태@>=
 foobar int // fee-fie-foe-foo 주문 진행도
 
-@ @<주문의 진행을 살핀다@>=
+@ @<주문의 진행을 살피라@>=
 k := 0
 for !streq(g.word1, incantation[k]) {
 	k++

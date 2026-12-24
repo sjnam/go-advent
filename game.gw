@@ -214,7 +214,7 @@ func (g *Game) giveHint() {
 			continue
 		}
 		apply := false
-		@<힌트 j가 지금 어울리는지 apply에 담는다@>
+		@<힌트 j가 지금 어울리는지 apply에 담으라@>
 		if apply {
 			g.offer(j)
 		}
@@ -227,7 +227,7 @@ func (g *Game) giveHint() {
 에메랄드는 봤는데 피라미드를 못 봄(6), 그리고 Witt's End(7)는 조건이
 따로 없다---거기 있다는 것 자체가 곤경이다.
 
-@<힌트 j가 지금 어울리는지 apply에 담는다@>=
+@<힌트 j가 지금 어울리는지 apply에 담으라@>=
 switch j {
 case 2:
 	apply = g.prop[GRATE] == 0 && !g.here(KEYS)
@@ -284,7 +284,7 @@ func (g *Game) Run() {
 @<게임의 진행@>=
 func (g *Game) simulate() {
 	for {
-		@<폐쇄나 난쟁이가 이동을 막으면 제자리로 돌린다@>
+		@<폐쇄나 난쟁이가 이동을 막으면 제자리로 돌리라@>
 		g.loc = g.newloc // 실제로 이동
 		g.moveDwarves()  // 난쟁이/해적 이동
 		if g.dying {
@@ -292,9 +292,9 @@ func (g *Game) simulate() {
 		}
 
 	commence:
-		@<도착지를 보고하고 작은 순환을 돈다@>
+		@<도착지를 보고하고 작은 순환을 돌라@>
 	tryMove:
-		@<다음 위치를 계산한다@>
+		@<다음 위치를 계산하라@>
 	death:
 		if !g.handleDeath() { // 부활 실패면 게임 종료
 			return
@@ -305,7 +305,7 @@ func (g *Game) simulate() {
 
 @ |tryMove|: 특수 이동을 가리고, 보통 이동이면 위치 기억을 갱신한 뒤 이동표를 푼다.
 
-@<다음 위치를 계산한다@>=
+@<다음 위치를 계산하라@>=
 		switch g.handleSpecialMotion() {
 		case smStay:
 			continue // 제자리에서 다시 상태 보고
@@ -324,7 +324,7 @@ func (g *Game) simulate() {
 
 @ |commence|: 도착지를 묘사하고, 작은 순환이 돌려주는 값대로 갈래를 튼다.
 
-@<도착지를 보고하고 작은 순환을 돈다@>=
+@<도착지를 보고하고 작은 순환을 돌라@>=
 		if g.reportState() { // 강제 이동 장소면 true: 곧장 다시 이동
 			goto tryMove
 		}
@@ -368,7 +368,7 @@ func (g *Game) minorCycle() minorResult {
 	keep := false
 	for {
 		var res paResult
-		@<명령을 받아 수행하고 결과를 res에 담는다@>
+		@<명령을 받아 수행하고 결과를 res에 담으라@>
 		if g.quitting {
 			return mcEnd
 		}
@@ -396,7 +396,7 @@ func (g *Game) report(msg string) {
 
 @ 명령의 다섯 갈래. 이동이면 곧장 큰 순환으로, 동작이면 수행하고 그 결과를 살핀다.
 
-@<명령을 받아 수행하고 결과를 res에 담는다@>=
+@<명령을 받아 수행하고 결과를 res에 담으라@>=
 		switch g.getUserInput(keep) {
 		case inputEOF:
 			return mcEnd
@@ -480,7 +480,7 @@ func (g *Game) describeObjects() {
 				g.prop[tt] = 0
 			}
 			g.tally--
-			@<남은 보물이 너무 꼭꼭 숨었으면 램프를 재촉한다@>
+			@<남은 보물이 너무 꼭꼭 숨었으면 램프를 재촉하라@>
 		}
 		if tt == TREADS && g.toting(GOLD) {
 			continue
