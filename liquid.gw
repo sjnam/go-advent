@@ -62,12 +62,8 @@ func (g *Game) doPour() actResult {
 	}
 	g.prop[BOTTLE] = 1
 	g.place[g.obj] = limbo
-	if g.loc == g.place[PLANT] {
-		@<식물에 물을 준다@>
-	}
-	if g.loc == g.place[DOOR] {
-		@<문의 경첩에 붓는다@>
-	}
+	if g.loc == g.place[PLANT] @<식물에 물을 준다@>
+	if g.loc == g.place[DOOR] @<문의 경첩에 붓는다@>
 	return g.rep("병이 비고 바닥이 젖었어.")
 }
 
@@ -77,30 +73,34 @@ func (g *Game) doPour() actResult {
 |PLANT2|의 |prop|은 절반 값으로 따라간다. 기름을 주면 식물이 발끈한다.
 
 @<식물에 물을 준다@>=
-if g.obj != WATER {
-	return g.rep("식물이 발끈해서 잎의 기름을 털어내며 묻네. \"물은?\"")
+{
+	if g.obj != WATER {
+		return g.rep("식물이 발끈해서 잎의 기름을 털어내며 묻네. \"물은?\"")
+	}
+	fmt.Fprintf(g.out, "%s\n", objNote[g.prop[PLANT]+1+objOffset[PLANT]])
+	g.prop[PLANT] += 2
+	if g.prop[PLANT] > 4 {
+		g.prop[PLANT] = 0
+	}
+	g.prop[PLANT2] = g.prop[PLANT] >> 1
+	return g.stayPut()
 }
-fmt.Fprintf(g.out, "%s\n", objNote[g.prop[PLANT]+1+objOffset[PLANT]])
-g.prop[PLANT] += 2
-if g.prop[PLANT] > 4 {
-	g.prop[PLANT] = 0
-}
-g.prop[PLANT2] = g.prop[PLANT] >> 1
-return g.stayPut()
 
 @ 문의 경첩. 물은 녹을 더할 뿐이고 기름이라야 문이 열린다. 이 문 너머에
 보석 박힌 삼지창이 기다린다.
 
 @<문의 경첩에 붓는다@>=
-switch g.obj {
-case WATER:
-	g.prop[DOOR] = 0
-	return g.rep("이제 경첩이 완전히 녹슬어서 꿈쩍도 안 해.")
-case OIL:
-	g.prop[DOOR] = 1
-	return g.rep("기름이 경첩을 풀어줘서 이제 문이 열려.")
+{
+	switch g.obj {
+	case WATER:
+		g.prop[DOOR] = 0
+		return g.rep("이제 경첩이 완전히 녹슬어서 꿈쩍도 안 해.")
+	case OIL:
+		g.prop[DOOR] = 1
+		return g.rep("기름이 경첩을 풀어줘서 이제 문이 열려.")
+	}
+	return aDone()
 }
-return aDone()
 
 @ 채우기. 병을 채우려면 병이 여기 있고, 비어 있고, 장소에 액체가
 흘러야 한다. 무엇이 채워지는지는 장소가 정한다---|caveFlags|의
@@ -108,9 +108,7 @@ return aDone()
 
 @<동작@>=
 func (g *Game) doFill() actResult {
-	if g.obj == VASE {
-		@<꽃병을 채워 본다@>
-	}
+	if g.obj == VASE @<꽃병을 채워 본다@>
 	if !g.here(BOTTLE) {
 		if g.obj == NOTHING {
 			return g.getObjR()
@@ -145,14 +143,16 @@ func (g *Game) doFill() actResult {
 급격한 온도 변화---산산조각.
 
 @<꽃병을 채워 본다@>=
-if g.noLiquidHere() {
-	return g.rep("여기엔 꽃병을 채울 만한 게 없어.\n")
+{
+	if g.noLiquidHere() {
+		return g.rep("여기엔 꽃병을 채울 만한 게 없어.\n")
+	}
+	if !g.toting(VASE) {
+		return g.defTo(DROP)
+	}
+	fmt.Fprintf(g.out, "급격한 온도 변화에 꽃병이 섬세하게 산산조각 났어.\n")
+	return g.smashVase()
 }
-if !g.toting(VASE) {
-	return g.defTo(DROP)
-}
-fmt.Fprintf(g.out, "급격한 온도 변화에 꽃병이 섬세하게 산산조각 났어.\n")
-return g.smashVase()
 
 @ 집기. 붙박이는 못 집고(사연이 있는 셋---잠긴 사슬, 묶인 곰, 뿌리
 깊은 식물---은 사연을 말해 준다), 액체는 병이 필요하고, 일곱 개가
@@ -264,20 +264,14 @@ func (g *Game) doDrop() actResult {
 		return g.repDefault()
 	}
 	k := false // ``알았어'' 메시지를 누를지
-	if g.obj == COINS && g.here(PONY) {
-		@<동전을 자판기에 넣는다@>
-	}
+	if g.obj == COINS && g.here(PONY) @<동전을 자판기에 넣는다@>
 	if g.obj == BIRD {
 		if r, done := g.dropBird(&k); done {
 			return r
 		}
 	}
-	if g.obj == VASE && g.loc != soft {
-		@<꽃병을 바닥에 놓는다@>
-	}
-	if g.obj == BEAR && g.isAtLoc(TROLL) {
-		@<곰으로 트롤을 쫓는다@>
-	}
+	if g.obj == VASE && g.loc != soft @<꽃병을 바닥에 놓는다@>
+	if g.obj == BEAR && g.isAtLoc(TROLL) @<곰으로 트롤을 쫓는다@>
 	@<병을 놓으면 액체도 함께 간다@>
 	if g.obj == BIRD {
 		g.prop[BIRD] = 0
@@ -296,10 +290,12 @@ func (g *Game) doDrop() actResult {
 모른다. 동전은 사라지고(환불 없음), 새 배터리가 떨어진다.
 
 @<동전을 자판기에 넣는다@>=
-g.destroy(COINS)
-g.drop(BATTERIES, g.loc)
-g.prop[BATTERIES] = 0
-return g.rep(objNote[objOffset[BATTERIES]])
+{
+	g.destroy(COINS)
+	g.drop(BATTERIES, g.loc)
+	g.prop[BATTERIES] = 0
+	return g.rep(objNote[objOffset[BATTERIES]])
+}
 
 @ 새를 놓는 순간은 이 게임의 명장면 둘을 품고 있다. 뱀 앞에 놓으면
 새가 뱀을 쫓아내 산속 왕의 홀 너머가 열린다---첫 관문의 해답이다.
@@ -336,31 +332,35 @@ func (g *Game) dropBird(k *bool) (actResult, bool) {
 잠시 묵념.
 
 @<꽃병을 바닥에 놓는다@>=
-if g.place[PILLOW] == g.loc {
-	g.prop[VASE] = 0
-} else {
-	g.prop[VASE] = 2
-}
-fmt.Fprintf(g.out, "%s\n", objNote[objOffset[VASE]+1+g.prop[VASE]])
-k = true
-if g.prop[VASE] != 0 {
-	objBase[VASE] = VASE
+{
+	if g.place[PILLOW] == g.loc {
+		g.prop[VASE] = 0
+	} else {
+		g.prop[VASE] = 2
+	}
+	fmt.Fprintf(g.out, "%s\n", objNote[objOffset[VASE]+1+g.prop[VASE]])
+	k = true
+	if g.prop[VASE] != 0 {
+		objBase[VASE] = VASE
+	}
 }
 
 @ 순해진 곰을 트롤 앞에 풀어놓으면 트롤이 비명을 지르며 달아난다.
 통행료로 던져 준 보물을 되찾는 길이 이것이다.
 
 @<곰으로 트롤을 쫓는다@>=
-fmt.Fprintf(g.out, "곰이 트롤 쪽으로 어슬렁어슬렁 다가가자, 트롤은 깜짝 놀라 비명을\n"+
-	"지르며 잽싸게 달아나. 곰은 곧 추격을 포기하고 어슬렁어슬렁 돌아와.\n")
-k = true
-g.destroy(TROLL)
-g.destroy(TROLL_)
-g.drop(TROLL2, swside)
-g.drop(TROLL2_, neside)
-g.prop[TROLL] = 2
-g.move(BRIDGE, swside)
-g.move(BRIDGE_, neside)
+{
+	fmt.Fprintf(g.out, "곰이 트롤 쪽으로 어슬렁어슬렁 다가가자, 트롤은 깜짝 놀라 비명을\n"+
+		"지르며 잽싸게 달아나. 곰은 곧 추격을 포기하고 어슬렁어슬렁 돌아와.\n")
+	k = true
+	g.destroy(TROLL)
+	g.destroy(TROLL_)
+	g.drop(TROLL2, swside)
+	g.drop(TROLL2_, neside)
+	g.prop[TROLL] = 2
+	g.move(BRIDGE, swside)
+	g.move(BRIDGE_, neside)
+}
 
 @ 병을 놓으면 안에 든 액체도 함께 바닥에 놓인다---물리적으로야
 당연하지만, 그림자 객체의 장부는 손으로 맞춰야 한다.
@@ -391,9 +391,7 @@ func (g *Game) doToss() actResult {
 	if !g.toting(g.obj) {
 		return g.repDefault()
 	}
-	if isTreasure(g.obj) && g.isAtLoc(TROLL) {
-		@<트롤에게 보물을 바친다@>
-	}
+	if isTreasure(g.obj) && g.isAtLoc(TROLL) @<트롤에게 보물을 바친다@>
 	if g.obj == FOOD && g.here(BEAR) {
 		g.obj = BEAR
 		return aChange(FEED)
@@ -409,9 +407,7 @@ func (g *Game) doToss() actResult {
 	} else if g.isAtLoc(TROLL) {
 		fmt.Fprintf(g.out, "트롤이 도끼를 날렵하게 받아 꼼꼼히 살펴보더니, 다시 던지며\n"+
 			"이렇게 말해. \"솜씨는 좋군, 한데 값어치가 영 모자라.\"\n")
-	} else if g.here(BEAR) && g.prop[BEAR] == 0 {
-		@<도끼를 곰에게 던진다@>
-	} else {
+	} else if g.here(BEAR) && g.prop[BEAR] == 0 @<도끼를 곰에게 던진다@>@/ else {
 		g.obj = NOTHING
 		return aChange(KILL)
 	}
@@ -424,23 +420,27 @@ func (g *Game) doToss() actResult {
 모르는 환불 제도다.
 
 @<트롤에게 보물을 바친다@>=
-g.drop(g.obj, limbo)
-g.destroy(TROLL)
-g.destroy(TROLL_)
-g.drop(TROLL2, swside)
-g.drop(TROLL2_, neside)
-g.move(BRIDGE, swside)
-g.move(BRIDGE_, neside)
-return g.rep("트롤이 네 보물을 낚아채 시야 밖으로 잽싸게 달아나.")
+{
+	g.drop(g.obj, limbo)
+	g.destroy(TROLL)
+	g.destroy(TROLL_)
+	g.drop(TROLL2, swside)
+	g.drop(TROLL2_, neside)
+	g.move(BRIDGE, swside)
+	g.move(BRIDGE_, neside)
+	return g.rep("트롤이 네 보물을 낚아채 시야 밖으로 잽싸게 달아나.")
+}
 
 @ 사나운 곰에게 도끼를 던지는 것은 나쁜 생각이다. 도끼는 빗나가 곰
 옆에 떨어지고, 곰이 지키는 한 주울 수 없는 붙박이가 된다.
 
 @<도끼를 곰에게 던진다@>=
-g.drop(AXE, g.loc)
-g.prop[AXE] = 1
-objBase[AXE] = AXE
-if g.place[BEAR] == g.loc {
-	g.move(BEAR, g.loc)
+{
+	g.drop(AXE, g.loc)
+	g.prop[AXE] = 1
+	objBase[AXE] = AXE
+	if g.place[BEAR] == g.loc {
+		g.move(BEAR, g.loc)
+	}
+	return g.rep("도끼가 빗나가 곰 옆에 떨어져서, 네가 닿을 수 없는 곳에 가 버렸어.")
 }
-return g.rep("도끼가 빗나가 곰 옆에 떨어져서, 네가 닿을 수 없는 곳에 가 버렸어.")

@@ -62,9 +62,7 @@ func (g *Game) moveDwarves() {
 			g.dflag = 1
 		}
 	case g.dflag == 1:
-		if g.loc >= minLowerLoc && g.pct(5) {
-			@<dflag를 2로 올리며 첫 조우를 연출한다@>
-		}
+		if g.loc >= minLowerLoc && g.pct(5) @<dflag를 2로 올리며 첫 조우를 연출한다@>
 	default:
 		@<난쟁이들과 해적을 실제로 움직인다@>
 	}
@@ -76,21 +74,23 @@ func (g *Game) moveDwarves() {
 빗나가서 바닥에 떨어진다---이 도끼가 앞으로 너의 유일한 무기다.
 
 @<dflag를 2로 올리며 첫 조우를 연출한다@>=
-g.dflag = 2
-for j := 0; j < 2; j++ {
-	if g.pct(50) {
-		g.dloc[1+g.ran(nd)] = limbo
+{
+	g.dflag = 2
+	for j := 0; j < 2; j++ {
+		if g.pct(50) {
+			g.dloc[1+g.ran(nd)] = limbo
+		}
 	}
-}
-for j := 1; j <= nd; j++ {
-	if g.dloc[j] == g.loc {
-		g.dloc[j] = nugget
+	for j := 1; j <= nd; j++ {
+		if g.dloc[j] == g.loc {
+			g.dloc[j] = nugget
+		}
+		g.odloc[j] = g.dloc[j]
 	}
-	g.odloc[j] = g.dloc[j]
+	fmt.Fprintf(g.out, "작은 난쟁이 하나가 모퉁이를 돌다 널 보더니, 작은 도끼를\n"+
+		"네게 던지고는, 욕을 내뱉으며 달아났어. (도끼는 빗나갔어.)\n")
+	g.drop(AXE, g.loc)
 }
-fmt.Fprintf(g.out, "작은 난쟁이 하나가 모퉁이를 돌다 널 보더니, 작은 도끼를\n"+
-	"네게 던지고는, 욕을 내뱉으며 달아났어. (도끼는 빗나갔어.)\n")
-g.drop(AXE, g.loc)
 
 @ 본격 추격전. 살아 있는 각 난쟁이는 갈 수 있는 이웃 칸 목록을 만들어
 무작위로 한 칸 옮긴다. 갈 곳이 없으면 왔던 곳으로 되돌아간다. 나를
@@ -116,9 +116,7 @@ for j := 0; j <= nd; j++ {
 		g.dwarfFollow(j)
 	}
 }
-if g.dtotal != 0 {
-	@<위협하는 난쟁이들이 칼을 던진다@>
-}
+if g.dtotal != 0 @<위협하는 난쟁이들이 칼을 던진다@>
 
 @ 난쟁이 |j|가 갈 만한 곳의 목록. 이동표를 그대로 쓰되 깊은 동굴만
 허락하고, 왔던 곳으로 즉시 되밟기와 제자리걸음은 빼고, 난쟁이 금지
@@ -172,34 +170,36 @@ func (g *Game) dwarfFollow(j int) {
 명중 수의 조합을 원작의 출력 그대로 재현하기 위해서다.
 
 @<위협하는 난쟁이들이 칼을 던진다@>=
-if g.dtotal == 1 {
-	fmt.Fprintf(g.out, "위협적인 작은 난쟁이가 하나")
-} else {
-	fmt.Fprintf(g.out, "위협적인 작은 난쟁이가 %d마리", g.dtotal)
-}
-fmt.Fprintf(g.out, " 너랑 같은 방에 있어!\n")
-if g.attack == 0 {
-	return
-}
-if g.dflag == 2 {
-	g.dflag = 3
-}
-k := 0
-if g.attack == 1 {
-	fmt.Fprintf(g.out, "날카롭고 고약한 칼 하나가 너에게 날아와")
-} else {
-	k = 2
-	fmt.Fprintf(g.out, " 그중 %d마리가 너에게 칼을 던져", g.attack)
-}
-fmt.Fprintf(g.out, "---")
-if g.stick <= 1 {
-	fmt.Fprintf(g.out, "%s!\n", attackMsg[k+g.stick])
-} else {
-	fmt.Fprintf(g.out, "그중 %d마리가 맞혔어!\n", g.stick)
-}
-if g.stick != 0 {
-	g.oldoldloc = g.loc
-	g.die()
+{
+	if g.dtotal == 1 {
+		fmt.Fprintf(g.out, "위협적인 작은 난쟁이가 하나")
+	} else {
+		fmt.Fprintf(g.out, "위협적인 작은 난쟁이가 %d마리", g.dtotal)
+	}
+	fmt.Fprintf(g.out, " 너랑 같은 방에 있어!\n")
+	if g.attack == 0 {
+		return
+	}
+	if g.dflag == 2 {
+		g.dflag = 3
+	}
+	k := 0
+	if g.attack == 1 {
+		fmt.Fprintf(g.out, "날카롭고 고약한 칼 하나가 너에게 날아와")
+	} else {
+		k = 2
+		fmt.Fprintf(g.out, " 그중 %d마리가 너에게 칼을 던져", g.attack)
+	}
+	fmt.Fprintf(g.out, "---")
+	if g.stick <= 1 {
+		fmt.Fprintf(g.out, "%s!\n", attackMsg[k+g.stick])
+	} else {
+		fmt.Fprintf(g.out, "그중 %d마리가 맞혔어!\n", g.stick)
+	}
+	if g.stick != 0 {
+		g.oldoldloc = g.loc
+		g.die()
+	}
 }
 
 @ @<난쟁이와 해적@>=

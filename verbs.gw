@@ -26,9 +26,7 @@ func (g *Game) doKill() actResult {
 	case BIRD:
 		@<새를 처형한다@>
 	case DRAGON:
-		if g.prop[DRAGON] == 0 {
-			@<용과 재미있는 일을 벌인다@>
-		}
+		if g.prop[DRAGON] == 0 @<용과 재미있는 일을 벌인다@>
 		return g.rep("맙소사, 그 불쌍한 녀석은 이미 죽었어!")
 	case CLAM, OYSTER:
 		return g.rep("껍데기가 아주 단단해서 공격이 안 통해.")
@@ -126,31 +124,33 @@ return g.rep("작은 새가 죽었어. 사체가 사라져.")
 된다.
 
 @<용과 재미있는 일을 벌인다@>=
-fmt.Fprintf(g.out, "뭘로? 맨손으로?\n")
-g.verb = ABSTAIN
-g.obj = NOTHING
-if !g.listen() {
-	g.quitting = true
-	return aDone()
-}
-if !(streq(g.word1, "예") || streq(g.word1, "응") || streq(g.word1, "y")) {
-	return aDone()
-}
-fmt.Fprintf(g.out, "%s\n", objNote[objOffset[DRAGON]+1])
-g.prop[DRAGON] = 2 // 죽음
-g.prop[RUG] = 0
-objBase[RUG] = NOTHING // 이제 쓸 수 있는 보물
-objBase[DRAGON_] = DRAGON_
-g.destroy(DRAGON_)
-objBase[RUG_] = RUG_
-g.destroy(RUG_)
-for t := object(1); t <= maxObj; t++ {
-	if g.place[t] == scan1 || g.place[t] == scan3 {
-		g.move(t, scan2)
+{
+	fmt.Fprintf(g.out, "뭘로? 맨손으로?\n")
+	g.verb = ABSTAIN
+	g.obj = NOTHING
+	if !g.listen() {
+		g.quitting = true
+		return aDone()
 	}
+	if !(streq(g.word1, "예") || streq(g.word1, "응") || streq(g.word1, "y")) {
+		return aDone()
+	}
+	fmt.Fprintf(g.out, "%s\n", objNote[objOffset[DRAGON]+1])
+	g.prop[DRAGON] = 2 // 죽음
+	g.prop[RUG] = 0
+	objBase[RUG] = NOTHING // 이제 쓸 수 있는 보물
+	objBase[DRAGON_] = DRAGON_
+	g.destroy(DRAGON_)
+	objBase[RUG_] = RUG_
+	g.destroy(RUG_)
+	for t := object(1); t <= maxObj; t++ {
+		if g.place[t] == scan1 || g.place[t] == scan3 {
+			g.move(t, scan2)
+		}
+	}
+	g.loc = scan2
+	return g.stayPut()
 }
-g.loc = scan2
-return g.stayPut()
 
 @ 먹이기. 새는 배가 안 고프고(피오르를 그리워할 뿐이다---몬티
 파이선의 그 앵무새가 맞다), 트롤의 악덕은 탐식이 아니라 탐욕이며,
@@ -242,9 +242,7 @@ func (g *Game) doOpenClose() actResult {
 0이면 이미 잠김, 1이면 방금 잠김, 2면 방금 열림, 3이면 이미 열림.
 
 @<창살이나 사슬을 열고 닫는다@>=
-if g.obj == CHAIN {
-	@<사슬을 열고 닫는다@>
-}
+if g.obj == CHAIN @<사슬을 열고 닫는다@>
 if g.closing() {
 	g.panicClosing()
 	return aDone()
@@ -270,21 +268,21 @@ default: // 3
 잠그면 사슬은 도로 붙박이가 된다.
 
 @<사슬을 열고 닫는다@>=
-if g.verb == OPEN {
-	@<사슬을 풀어 본다@>
+{
+	if g.verb == OPEN @<사슬을 풀어 본다@>
+	if g.loc != barr {
+		return g.rep("여기엔 사슬을 채울 만한 게 없어.")
+	}
+	if g.prop[CHAIN] != 0 {
+		return g.rep("이미 잠겨 있었어.")
+	}
+	g.prop[CHAIN] = 2
+	objBase[CHAIN] = CHAIN
+	if g.toting(CHAIN) {
+		g.drop(CHAIN, g.loc)
+	}
+	return g.rep("이제 사슬이 잠겼어.")
 }
-if g.loc != barr {
-	return g.rep("여기엔 사슬을 채울 만한 게 없어.")
-}
-if g.prop[CHAIN] != 0 {
-	return g.rep("이미 잠겨 있었어.")
-}
-g.prop[CHAIN] = 2
-objBase[CHAIN] = CHAIN
-if g.toting(CHAIN) {
-	g.drop(CHAIN, g.loc)
-}
-return g.rep("이제 사슬이 잠겼어.")
 
 @ 사슬을 풀려면 곰 문제부터 풀어야 한다. 사나운 곰을 지나쳐 자물쇠에
 손을 뻗을 방법은 없다---``뭐 어쩌면 다행이지만.'' 곰이 온순하면
@@ -292,22 +290,24 @@ return g.rep("이제 사슬이 잠겼어.")
 데리고 다닐 수 있다.
 
 @<사슬을 풀어 본다@>=
-if g.prop[CHAIN] == 0 {
-	return g.rep("이미 열려 있었어.")
+{
+	if g.prop[CHAIN] == 0 {
+		return g.rep("이미 열려 있었어.")
+	}
+	if g.prop[BEAR] == 0 {
+		return g.rep("곰을 지나쳐 사슬을 풀 방법이 없어, 뭐\n" +
+			"어쩌면 다행이지만.")
+	}
+	g.prop[CHAIN] = 0
+	objBase[CHAIN] = NOTHING // 사슬이 풀렸다
+	if g.prop[BEAR] == 3 {
+		objBase[BEAR] = BEAR
+	} else {
+		g.prop[BEAR] = 2
+		objBase[BEAR] = NOTHING
+	}
+	return g.rep("이제 사슬이 풀렸어.")
 }
-if g.prop[BEAR] == 0 {
-	return g.rep("곰을 지나쳐 사슬을 풀 방법이 없어, 뭐\n" +
-		"어쩌면 다행이지만.")
-}
-g.prop[CHAIN] = 0
-objBase[CHAIN] = NOTHING // 사슬이 풀렸다
-if g.prop[BEAR] == 3 {
-	objBase[BEAR] = BEAR
-} else {
-	g.prop[BEAR] = 2
-	objBase[BEAR] = NOTHING
-}
-return g.rep("이제 사슬이 풀렸어.")
 
 @ 조개(대합)를 열려면 삼지창을 들고 있어야 하고, 조개 자체는 내려놓고
 열어야 한다. 열면 진주가 굴러 나와 아래 방의 부드러운 바닥까지
@@ -351,9 +351,7 @@ Witt's End에 배달되는 정기 간행물이다), 서판과 쪽지는 짧은 �
 
 @<동작@>=
 func (g *Game) doRead() actResult {
-	if g.dark() {
-		@<안 보인다고 답한다@>
-	}
+	if g.dark() @<안 보인다고 답한다@>
 	switch g.obj {
 	case MAG:
 		return g.rep("안타깝지만 잡지는 난쟁이 말로 쓰여 있어.")
@@ -377,11 +375,13 @@ func (g *Game) doRead() actResult {
 }
 
 @ @<안 보인다고 답한다@>=
-if (g.verb == FIND || g.verb == INVENTORY) && g.word2 == "" {
-	return aChange(g.verb)
+{
+	if (g.verb == FIND || g.verb == INVENTORY) && g.word2 == "" {
+		return aChange(g.verb)
+	}
+	fmt.Fprintf(g.out, "여기 %s 같은 건 안 보여.\n", g.word1)
+	return aDone()
 }
-fmt.Fprintf(g.out, "여기 %s 같은 건 안 보여.\n", g.word1)
-return aDone()
 
 @ 말하기. 대부분은 메아리다---``그래, \.{안녕}.'' 하지만 말한 단어가
 마법 주문이면 그 주문을 실제로 왼 것으로 친다. \.{말해 xyzzy}가
